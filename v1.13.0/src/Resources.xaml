@@ -1,0 +1,82 @@
+<!-- Theme and control resources: dark glass panel, embedded MiSans font, design tokens. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ui:ThemesDictionary Theme="Dark" />
+        <ui:ControlsDictionary />
+    </ResourceDictionary.MergedDictionaries>
+    <FontFamily x:Key="TextThemeFontFamily">/Resources/Fonts/MiSans-Regular.ttf#MiSans</FontFamily>
+    <CornerRadius x:Key="ControlCornerRadius">6</CornerRadius>
+    <Thickness x:Key="PagePadding">24,18,24,24</Thickness>
+
+    <!-- ══════════ Panel UI (night glass) design tokens ══════════ -->
+    <!-- Text -->
+    <Color x:Key="InkColor">#EEF1F6</Color>
+    <Color x:Key="Ink2Color">#A2AAB5</Color>
+    <Color x:Key="Ink3Color">#6F7783</Color>
+    <SolidColorBrush x:Key="InkBrush" Color="#EEF1F6" />
+    <SolidColorBrush x:Key="Ink2Brush" Color="#A2AAB5" />
+    <SolidColorBrush x:Key="Ink3Brush" Color="#6F7783" />
+
+    <!-- Hairline / glass outline -->
+    <SolidColorBrush x:Key="HairBrush" Color="#16FFFFFF" />
+    <SolidColorBrush x:Key="GlassLineBrush" Color="#21FFFFFF" />
+
+    <!-- Rail (icon bar) -->
+    <SolidColorBrush x:Key="RailIconBrush" Color="#80FFFFFF" />
+    <SolidColorBrush x:Key="RailHoverBrush" Color="#1AFFFFFF" />
+    <SolidColorBrush x:Key="RailActiveBrush" Color="#21FFFFFF" />
+    <LinearGradientBrush x:Key="RailBackgroundBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#B816181D" Offset="0" />
+        <GradientStop Color="#990A0B0E" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Panel glass -->
+    <LinearGradientBrush x:Key="PanelBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#8A121419" Offset="0" />
+        <GradientStop Color="#7006070A" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="FootBackgroundBrush" Color="#38000000" />
+
+    <!-- Controls -->
+    <SolidColorBrush x:Key="TrackBrush" Color="#21FFFFFF" />
+    <SolidColorBrush x:Key="RowHoverBrush" Color="#0CFFFFFF" />
+    <SolidColorBrush x:Key="ChipBackgroundBrush" Color="#17FFFFFF" />
+    <SolidColorBrush x:Key="AccentABrush" Color="#EEF1F6" />
+    <SolidColorBrush x:Key="AccentBBrush" Color="#C6CCD5" />
+    <SolidColorBrush x:Key="KnobOnBrush" Color="#14171B" />
+
+    <!-- Radius -->
+    <CornerRadius x:Key="PanelRadius">22</CornerRadius>
+    <CornerRadius x:Key="RailRadius">23</CornerRadius>
+    <CornerRadius x:Key="RailButtonRadius">10</CornerRadius>
+    <CornerRadius x:Key="ChipRadius">8</CornerRadius>
+
+    <!-- ══════════ Glass capsule switch (HTML .switch) ══════════ -->
+    <Style x:Key="GlassSwitch" TargetType="ToggleButton">
+        <Setter Property="Width" Value="54" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Track" Width="54" Height="30" CornerRadius="15"
+                            Background="{StaticResource TrackBrush}"
+                            BorderBrush="{StaticResource GlassLineBrush}" BorderThickness="1">
+                        <Ellipse x:Name="Knob" Width="24" Height="24" Fill="#EEF1F6"
+                                 Margin="3" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Track" Property="Background" Value="{StaticResource AccentABrush}" />
+                            <Setter TargetName="Track" Property="BorderBrush" Value="Transparent" />
+                            <Setter TargetName="Knob" Property="Fill" Value="{StaticResource KnobOnBrush}" />
+                            <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,32 +1,26 @@
-# 实用工具箱
+# 实用工具箱 · 源码归档（source）
 
-聚合本地常用工具的单文件 WPF 壳程序，界面库、依赖与 MiSans 字体全部内嵌在 EXE 内，同目录无需任何 DLL、配置或字体，双击即用。
+本分支归档历代普通版源码快照，目录名即版本号，各目录内含该版本的工程源码、内嵌依赖与构建脚本。
 
-## 分支说明
+## 目录结构
 
-| 分支 | 用途 |
-| --- | --- |
-| `main` | 当前发布成品（EXE + 使用说明） |
-| `source` | 历代普通版源码归档，按版本目录分开存放 |
-| `layout` | 布局版成品归档 |
-| `layout-source` | 布局版源码归档 |
+```
+v1.13.0/
+  src/        C# 源码
+  assets/     图标与内嵌字体
+  lib/        内嵌界面库等依赖
+  licenses/   第三方许可
+  Build.cmd / Build.ps1 / Run.cmd
+  README.md
+  version.txt
+```
 
-## 运行环境
+## 构建说明
 
-- Windows 10 1803 及以上，自带 .NET Framework 4.8。
-- 配置保存在 `%LOCALAPPDATA%\Toolbox\settings.xml`，与 EXE 所在位置无关。
-
-## 内置工具入口
-
-- 翻译工具箱（私有仓库，需本机凭据）
-- 雾锁王国工具箱
-- 万物工厂工具箱
-- 物品查看器
-- UI 模板
-- 万物工厂存档管理器
+- 目标框架：.NET Framework 4.8，C# 编译器（Roslyn/csc）。
+- 编译器工具链（tools/roslyn）不纳入本仓库，构建时需自备对应 csc。
+- 成品 EXE 见 `main` 分支，历代成品附件见对应 Release。
 
 ## 版权
 
 本作归属 Richard阿辰，最终解释权归作者所有，任何人不得随意修改、转发或魔改。
-
-哔哩哔哩：https://space.bilibili.com/17479419

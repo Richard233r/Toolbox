@@ -1,0 +1,10 @@
+App icon notice
+
+The default application icon (assets/AppIcon.ico) is derived from the "toolbox"
+icon in Material Design Icons by the Pictogrammers community.
+
+Source: https://github.com/Templarian/MaterialDesign
+Icon: https://raw.githubusercontent.com/Templarian/MaterialDesign/master/svg/toolbox.svg
+
+License: MIT License, copyright (c) Pictogrammers contributors.
+The icon path was rendered into the multi-size ICO bundled with this application.

@@ -1,0 +1,9 @@
+UI Moments notice
+
+The notification bell icon geometry and bell swing motion are adapted from the
+"Bell Toggle" example in the UI Moments interactive UI gallery.
+
+Source: https://github.com/guanmo-ai/ui-moments
+Example: gallery/originals/actions.html (bell-toggle)
+
+License: MIT License, copyright (c) Guanmo contributors.
