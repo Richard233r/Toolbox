@@ -80,6 +80,24 @@ namespace Toolbox
             homeItem.Click += (s, a) => ShowHome();
             settingsItem.Click += (s, a) => ShowSettings();
 
+            // 启动自检：本地若存在版本号更高的实用工具箱成品，确认后关闭当前版本并启动新版。
+            if (!verify)
+            {
+                var newer = SelfUpdateChecker.FindNewerBuild();
+                if (newer != null)
+                {
+                    var answer = System.Windows.MessageBox.Show(
+                        "检测到本地存在更新版本 " + newer.Version + "：\n" + newer.ExePath + "\n\n是否打开新版本？当前版本将被关闭。",
+                        "实用工具箱", System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Question);
+                    if (answer == System.Windows.MessageBoxResult.Yes)
+                    {
+                        try { System.Diagnostics.Process.Start(newer.ExePath); } catch { }
+                        Shutdown(0);
+                        return;
+                    }
+                }
+            }
+
             StartClock();
             window.Show();
             ShowHome();

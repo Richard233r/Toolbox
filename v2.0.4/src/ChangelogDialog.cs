@@ -140,7 +140,9 @@ namespace Toolbox
             intro.Margin = new Thickness(0, 0, 0, 16);
             panel.Children.Add(intro);
             AddEntry(panel, "v" + AppVersion.Number, "2026-12-20", true,
-                L("版本概览：刷新后若本地版本与云端不一致，原「打开」按钮变为「更新」；铃铛推送发现新版本通知。手动刷新且无更新时，弹窗提示「当前本地已和云端版本一致」。", "Release overview: after refresh, when the local build differs from the cloud release, the Open button turns into Update; the bell shows a new-version notification. A manual refresh with no update shows a prompt that local and cloud versions are in sync."));
+                L("版本概览：启动时自检本机是否存在版本号更高的实用工具箱成品（最新版可能只留在本地、未发布到仓库）；发现后弹窗确认，关闭当前旧版本并直接打开新版。", "Release overview: on launch the app scans the local machine for a Toolbox build with a higher version (the newest build may stay local and never reach the repo); after confirmation it closes the current older build and opens the newer one."));
+            AddEntry(panel, "v2.0.3", "2026-12-20", false,
+                L("刷新后若本地版本与云端不一致，原「打开」按钮变为「更新」；铃铛推送发现新版本通知。手动刷新且无更新时，弹窗提示「当前本地已和云端版本一致」。", "After refresh, when the local build differs from the cloud release, the Open button turns into Update; the bell shows a new-version notification. A manual refresh with no update shows a prompt that local and cloud versions are in sync."));
             AddEntry(panel, "v2.0.2", "2026-12-20", false,
                 L("修正「UI模板」本地识别误取历史旧版本，改为优先匹配仓库最新 Release 对应的本地成品；默认路径指向 v2.0.1，关键词兼容中英文文件名。", "Fixes the UI Template local detection that picked an old historical build; it now prefers the local package matching the latest repository release, defaults to v2.0.1, and matches both English and Chinese file names."));
             AddEntry(panel, "v2.0.1", "2026-12-20", false,
