@@ -1,0 +1,10 @@
+Bundled .NET dependency notices
+
+Wpf.Ui.Abstractions 4.3.0: MIT License, WPF UI contributors.
+Microsoft.Xaml.Behaviors.Wpf 1.1.122: MIT License, Microsoft Corporation.
+System.Memory 4.6.3: MIT License, .NET Foundation and contributors.
+System.Buffers 4.6.1: MIT License, .NET Foundation and contributors.
+System.Numerics.Vectors 4.6.1: MIT License, .NET Foundation and contributors.
+System.Runtime.CompilerServices.Unsafe 6.1.2: MIT License, .NET Foundation and contributors.
+
+For the MIT license text, see WPF-UI-MIT.txt. The full third-party notice text supplied with WPF UI is in WPF-UI-ThirdPartyNotices.txt.
