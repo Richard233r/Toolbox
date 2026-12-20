@@ -18,6 +18,7 @@ namespace Toolbox
     public sealed class HomePage : Page
     {
         private readonly List<ToolInfo> tools;
+        private readonly NotificationCenter notifications;
         private StackPanel grid;
         private readonly bool verification;
         private bool compact;
@@ -38,9 +39,10 @@ namespace Toolbox
         internal IReadOnlyList<ToolInfo> Tools { get { return tools; } }
         internal void RefreshCards() { RenderGrid(); }
 
-        public HomePage(ToolboxSettings settings, StackPanel actions, bool verification)
+        public HomePage(ToolboxSettings settings, StackPanel actions, NotificationCenter notifications, bool verification)
         {
             this.verification = verification;
+            this.notifications = notifications;
             tools = ToolCatalog.Build();
             foreach (var tool in tools)
             {
@@ -82,6 +84,7 @@ namespace Toolbox
                     t.LocalExists = !guestMode && t.Key == "factory";
                     t.LatestTag = (guestMode && t.IsPrivate) || t.Repo == "" ? "" : "v1.0.0";
                     t.DownloadUrl = t.HasRemoteRelease ? "https://example.invalid/sample.exe" : "";
+                    ToolCatalog.EvaluateUpdate(t);
                 }
                 return;
             }
@@ -93,13 +96,14 @@ namespace Toolbox
                     ToolCatalog.RefreshLocal(tool, guestMode);
                     ToolCatalog.CheckRemote(tool, guestMode);
                     ToolCatalog.SearchLocal(tool, guestMode);
+                    ToolCatalog.EvaluateUpdate(tool);
                 });
                 pending.Remove(tool.Key);
                 RenderGrid();
             }
         }
 
-        private async Task DoRefresh()
+        private async Task DoRefresh(bool manual)
         {
             if (refreshing) return;
             refreshing = true;
@@ -116,6 +120,24 @@ namespace Toolbox
                 RenderGrid();
                 RestoreRefreshButton();
             }
+            // 仅手动点击刷新时给出结果反馈：有更新走铃铛通知，无更新弹窗提示已一致。
+            if (manual) ReportRefreshResult();
+        }
+
+        // 刷新完成后的反馈：可更新工具写入铃铛通知；没有可更新项且确有云端版本时提示已一致。
+        private void ReportRefreshResult()
+        {
+            if (verification) return;
+            var updates = tools.FindAll(t => t.UpdateAvailable);
+            if (updates.Count > 0)
+            {
+                foreach (var t in updates)
+                    notifications.AddNotification("发现新版本", t.Name + " 可更新到 " + t.LatestTag);
+                return;
+            }
+            bool anyRemote = tools.Exists(t => t.HasRemoteRelease);
+            if (anyRemote)
+                System.Windows.MessageBox.Show("当前本地已和云端版本一致", "实用工具箱", System.Windows.MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void BuildActions(StackPanel actions)
@@ -141,7 +163,7 @@ namespace Toolbox
                 ToolTip = "刷新最新版本",
                 Content = null
             };
-            refreshButton.Click += delegate { _ = DoRefresh(); };
+            refreshButton.Click += delegate { _ = DoRefresh(true); };
 
             foreach (var b in new[] { guestButton, refreshButton })
             {
@@ -162,7 +184,7 @@ namespace Toolbox
             if (refreshing) return;
             guestMode = !guestMode;
             UpdateGuestButton();
-            await DoRefresh();
+            await DoRefresh(false);
         }
         // 本人视图用眼睛图标；游客视图用闭眼图标并高亮按钮背景。
         private void UpdateGuestButton()
@@ -248,7 +270,7 @@ namespace Toolbox
         }
         private static string StatusText(ToolInfo tool)
         {
-            if (tool.LocalExists) return tool.HasRemoteRelease ? "已安装 · 最新 " + tool.LatestTag : "已安装";
+            if (tool.LocalExists) return tool.UpdateAvailable ? "可更新 " + tool.LatestTag : tool.HasRemoteRelease ? "已安装 · 最新 " + tool.LatestTag : "已安装";
             if (tool.HasRemoteRelease) return "最新 " + tool.LatestTag;
             return "暂未发布";
         }
@@ -299,13 +321,15 @@ namespace Toolbox
                 folderButton.Click += delegate { if (!verification) RevealInFolder(tool); };
 
                 button.Width = 92;
-                var icon = new SymbolIcon(SymbolRegular.Play24) { FontSize = 16 };
-                var label = new TextBlock { Text = "打开", Margin = new Thickness(6, 0, 0, 0) };
+                var icon = tool.UpdateAvailable
+                    ? new SymbolIcon(SymbolRegular.ArrowDownload24) { FontSize = 16 }
+                    : new SymbolIcon(SymbolRegular.Play24) { FontSize = 16 };
+                var label = new TextBlock { Text = tool.UpdateAvailable ? "更新" : "打开", Margin = new Thickness(6, 0, 0, 0) };
                 var content = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
                 content.Children.Add(icon);
                 content.Children.Add(label);
                 button.Content = content;
-                button.Click += delegate { if (!verification) LaunchLocal(tool); };
+                button.Click += delegate { if (!verification) { if (tool.UpdateAvailable) StartDownload(tool); else LaunchLocal(tool); } };
 
                 var panel = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
                 panel.Children.Add(folderButton);
@@ -376,7 +400,7 @@ namespace Toolbox
                         if (percentLabels.TryGetValue(tool.Key, out label) && label != null) label.Text = p + "%";
                     }));
                 }));
-                if (!verification) ToolCatalog.RefreshLocal(tool, guestMode);
+                if (!verification) { ToolCatalog.RefreshLocal(tool, guestMode); ToolCatalog.EvaluateUpdate(tool); }
             }
             catch (Exception ex)
             {
@@ -420,7 +444,7 @@ namespace Toolbox
         }
 
         // 自检入口：立即进入刷新加载态并后台重检，便于截图核对加载环。
-        internal void TriggerRefresh() { refreshTask = DoRefresh(); }
+        internal void TriggerRefresh() { refreshTask = DoRefresh(false); }
 
         // 模板骨架没有额外业务数据需要校验，保留空入口供启动流程调用。
         internal void Verify()

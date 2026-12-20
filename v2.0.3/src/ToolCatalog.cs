@@ -30,6 +30,8 @@ namespace Toolbox
         public bool LocalExists;
         public bool IsDownloading;
         public double DownloadProgress; // 0–100
+        public int[] LocalVersion;      // 本地成品文件名解析出的三段版本号
+        public bool UpdateAvailable;    // 本地已装且云端版本更高，可更新
 
         // 方式2：方式1（自定义/默认/Downloads 附件名路径）未命中时，本机全局搜索得到的最新成品路径。
         public string ScannedExe = "";
@@ -150,6 +152,19 @@ namespace Toolbox
         {
             // 游客视图模拟全新电脑：本机没有任何已安装成品，一律视为未安装。
             tool.LocalExists = !guest && File.Exists(tool.EffectiveExe);
+            tool.LocalVersion = tool.LocalExists ? ParseVersion(Path.GetFileName(tool.EffectiveExe)) : new[] { 0, 0, 0 };
+        }
+
+        // 本地已装且云端 Release 版本更高时判定为可更新；文件名解析不到版本号时保守视为一致。
+        public static void EvaluateUpdate(ToolInfo tool)
+        {
+            tool.UpdateAvailable = false;
+            if (!tool.LocalExists || !tool.HasRemoteRelease) return;
+            if (tool.LocalVersion == null) tool.LocalVersion = new[] { 0, 0, 0 };
+            bool localParsed = !(tool.LocalVersion[0] == 0 && tool.LocalVersion[1] == 0 && tool.LocalVersion[2] == 0);
+            if (!localParsed) return;
+            int[] remote = ParseVersion(tool.LatestTag);
+            if (CompareVer(tool.LocalVersion, remote) < 0) tool.UpdateAvailable = true;
         }
 
         // 方式2：方式1（自定义/默认/Downloads 附件名路径）未命中时，递归用户主目录找家族同名 exe，

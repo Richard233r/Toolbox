@@ -140,7 +140,9 @@ namespace Toolbox
             intro.Margin = new Thickness(0, 0, 0, 16);
             panel.Children.Add(intro);
             AddEntry(panel, "v" + AppVersion.Number, "2026-12-20", true,
-                L("版本概览：修正「UI模板」本地识别误取历史旧版本，改为优先匹配仓库最新 Release 对应的本地成品；默认路径指向 v2.0.1，关键词兼容中英文文件名。", "Release overview: fixes the UI Template local detection that picked an old historical build; it now prefers the local package matching the latest repository release, defaults to v2.0.1, and matches both English and Chinese file names."));
+                L("版本概览：刷新后若本地版本与云端不一致，原「打开」按钮变为「更新」；铃铛推送发现新版本通知。手动刷新且无更新时，弹窗提示「当前本地已和云端版本一致」。", "Release overview: after refresh, when the local build differs from the cloud release, the Open button turns into Update; the bell shows a new-version notification. A manual refresh with no update shows a prompt that local and cloud versions are in sync."));
+            AddEntry(panel, "v2.0.2", "2026-12-20", false,
+                L("修正「UI模板」本地识别误取历史旧版本，改为优先匹配仓库最新 Release 对应的本地成品；默认路径指向 v2.0.1，关键词兼容中英文文件名。", "Fixes the UI Template local detection that picked an old historical build; it now prefers the local package matching the latest repository release, defaults to v2.0.1, and matches both English and Chinese file names."));
             AddEntry(panel, "v2.0.1", "2026-12-20", false,
                 L("已安装工具的「打开」按钮左侧新增文件夹图标按钮，点击即在资源管理器中打开该工具所在文件夹并选中对应 exe。", "A folder icon button is added next to the Open button for installed tools; clicking it opens the tool's folder in Explorer with the exe selected."));
             AddEntry(panel, "v2.0.0", "2026-12-18", false,

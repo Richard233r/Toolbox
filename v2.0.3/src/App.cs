@@ -71,7 +71,7 @@ namespace Toolbox
             notifications = new NotificationCenter();
             bool verify = Array.IndexOf(args, "--verify") >= 0;
             settings = new SettingsController(window, Translate, verify);
-            homePage = new HomePage(settings.Values, (StackPanel)window.FindName("HomeActions"), verify);
+            homePage = new HomePage(settings.Values, (StackPanel)window.FindName("HomeActions"), notifications, verify);
             settingsPage = new SettingsPage { Content = settings.Page };
             _ = new NotificationController(window, notifications);
             Translate(settings.Values.Language);
@@ -270,6 +270,14 @@ namespace Toolbox
                 var diag = new System.Text.StringBuilder();
                 foreach (var t in homePage.Tools) diag.AppendLine(t.Key + " | local=" + t.LocalExists + " | scan=[" + t.ScannedExe + "] | eff=[" + t.EffectiveExe + "]");
                 File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "verify-diag.txt"), diag.ToString());
+
+                // 可更新态快照：本地已装但云端版本更高，主按钮应渲染为「更新」。
+                var updTool = homePage.Tools.First(t => t.Key == "factory");
+                updTool.LocalExists = true; updTool.UpdateAvailable = true; updTool.LatestTag = "v2.0.2";
+                homePage.RefreshCards();
+                Capture("update-preview.png");
+                updTool.UpdateAvailable = false; homePage.RefreshCards();
+
                 var uiTool = homePage.Tools.First(t => t.Key == "uitemplate");
                 uiTool.IsDownloading = true; uiTool.DownloadProgress = 63; homePage.RefreshCards();
                 Capture("download-progress.png");

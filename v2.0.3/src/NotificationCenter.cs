@@ -34,6 +34,12 @@ namespace Toolbox
         public NotificationItem Add(string kind)
         {
             (string title, string detail) = Describe(kind);
+            return AddNotification(title, detail);
+        }
+
+        // 业务通知：调用方直接给出标题与详情（如发现新版本）。
+        public NotificationItem AddNotification(string title, string detail)
+        {
             var item = new NotificationItem
             {
                 Id = ++nextId,
