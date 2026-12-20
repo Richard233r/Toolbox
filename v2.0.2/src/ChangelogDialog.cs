@@ -140,7 +140,9 @@ namespace Toolbox
             intro.Margin = new Thickness(0, 0, 0, 16);
             panel.Children.Add(intro);
             AddEntry(panel, "v" + AppVersion.Number, "2026-12-20", true,
-                L("版本概览：已安装工具的「打开」按钮左侧新增文件夹图标按钮，点击即在资源管理器中打开该工具所在文件夹并选中对应 exe。", "Release overview: a folder icon button is added next to the Open button for installed tools; clicking it opens the tool's folder in Explorer with the exe selected."));
+                L("版本概览：修正「UI模板」本地识别误取历史旧版本，改为优先匹配仓库最新 Release 对应的本地成品；默认路径指向 v2.0.1，关键词兼容中英文文件名。", "Release overview: fixes the UI Template local detection that picked an old historical build; it now prefers the local package matching the latest repository release, defaults to v2.0.1, and matches both English and Chinese file names."));
+            AddEntry(panel, "v2.0.1", "2026-12-20", false,
+                L("已安装工具的「打开」按钮左侧新增文件夹图标按钮，点击即在资源管理器中打开该工具所在文件夹并选中对应 exe。", "A folder icon button is added next to the Open button for installed tools; clicking it opens the tool's folder in Explorer with the exe selected."));
             AddEntry(panel, "v2.0.0", "2026-12-18", false,
                 L("主页改为深色工具列表，六个工具按行排列，右侧统一显示下载、进度或打开。", "The new dark download list puts actions and progress on the right."),
                 L("刷新、游客视图、通知和设置移至顶部。在设置页点击房子图标返回。", "Refresh, guest view, notifications and settings are in the header. Select Home to return."));

@@ -109,8 +109,8 @@ namespace Toolbox
                     Name = "UI模板",
                     IconFile = "uitemplate.ico",
                     Repo = "Richard233r/UI-Template",
-                    DefaultExe = @"D:\UI模板项目\exe\UI模板-v2.0.0.exe",
-                    IncludeKeywords = new[] { "UI-Template" },
+                    DefaultExe = @"D:\UI模板项目\exe\UI模板-v2.0.1.exe",
+                    IncludeKeywords = new[] { "UI-Template", "UI模板" },
                     ExcludeKeywords = new[] { "BetterGI" }
                 },
                 new ToolInfo
@@ -167,6 +167,12 @@ namespace Toolbox
                 string best = null;
                 int[] bestVer = null;
                 DateTime bestTime = DateTime.MinValue;
+                // 与远端最新 Release 版本一致的本地包优先；没有命中时再按版本号取最新兜底。
+                string bestMatch = null;
+                int[] bestMatchVer = null;
+                DateTime bestMatchTime = DateTime.MinValue;
+                bool hasTag = !string.IsNullOrWhiteSpace(tool.LatestTag);
+                int[] tagVer = hasTag ? ParseVersion(tool.LatestTag) : null;
                 int total = 0; var hits = new List<string>();
                 foreach (string file in EnumerateExes(root))
                 {
@@ -177,12 +183,20 @@ namespace Toolbox
                     int[] ver = ParseVersion(name);
                     DateTime time;
                     try { time = File.GetLastWriteTime(file); } catch { time = DateTime.MinValue; }
-                    if (best == null || CompareVer(ver, bestVer) > 0 || (CompareVer(ver, bestVer) == 0 && time > bestTime))
+                    bool matchesTag = hasTag && CompareVer(ver, tagVer) == 0;
+                    if (matchesTag)
+                    {
+                        if (bestMatch == null || CompareVer(ver, bestMatchVer) > 0 || (CompareVer(ver, bestMatchVer) == 0 && time > bestMatchTime))
+                        {
+                            bestMatch = file; bestMatchVer = ver; bestMatchTime = time;
+                        }
+                    }
+                    else if (best == null || CompareVer(ver, bestVer) > 0 || (CompareVer(ver, bestVer) == 0 && time > bestTime))
                     {
                         best = file; bestVer = ver; bestTime = time;
                     }
                 }
-                tool.ScannedExe = best ?? "";
+                tool.ScannedExe = bestMatch ?? best ?? "";
                 tool.LocalExists = File.Exists(tool.EffectiveExe);
                 try { File.AppendAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "search-diag.txt"), tool.Key + " root=" + root + " total=" + total + " hits=" + hits.Count + " best=[" + best + "]\r\n" + string.Join("\r\n", hits) + "\r\n"); } catch { }
             }
