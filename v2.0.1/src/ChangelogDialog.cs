@@ -139,7 +139,9 @@ namespace Toolbox
             var intro = Text(L("查看本次更新内容及之前版本的改动。", "Review this release and earlier changes."), true);
             intro.Margin = new Thickness(0, 0, 0, 16);
             panel.Children.Add(intro);
-            AddEntry(panel, "v" + AppVersion.Number, "2026-12-18", true,
+            AddEntry(panel, "v" + AppVersion.Number, "2026-12-20", true,
+                L("版本概览：已安装工具的「打开」按钮左侧新增文件夹图标按钮，点击即在资源管理器中打开该工具所在文件夹并选中对应 exe。", "Release overview: a folder icon button is added next to the Open button for installed tools; clicking it opens the tool's folder in Explorer with the exe selected."));
+            AddEntry(panel, "v2.0.0", "2026-12-18", false,
                 L("主页改为深色工具列表，六个工具按行排列，右侧统一显示下载、进度或打开。", "The new dark download list puts actions and progress on the right."),
                 L("刷新、游客视图、通知和设置移至顶部。在设置页点击房子图标返回。", "Refresh, guest view, notifications and settings are in the header. Select Home to return."));
             AddEntry(panel, "v1.11.0", "2026-12-18", false,

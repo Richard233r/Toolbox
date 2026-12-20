@@ -204,7 +204,7 @@ namespace Toolbox
             var g = new Grid { Margin = new Thickness(24,0,24,0) };
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(44, GridUnitType.Star) });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(compact ? 0 : 56, GridUnitType.Star) });
-            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(112) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150) });
             Grid.SetColumn(middle,1);
             Grid.SetColumn(last,2);
             last.HorizontalAlignment = HorizontalAlignment.Center;
@@ -286,6 +286,19 @@ namespace Toolbox
 
             if (tool.LocalExists)
             {
+                var folderButton = new Wpf.Ui.Controls.Button
+                {
+                    Width = 38, Height = 38, CornerRadius = new CornerRadius(19),
+                    Background = Brushes.Transparent, BorderThickness = new Thickness(0),
+                    Foreground = Paint("#C5D0DC"),
+                    ToolTip = "打开文件所在位置",
+                    Content = new SymbolIcon(SymbolRegular.Folder24) { FontSize = 18 },
+                    Margin = new Thickness(0, 0, 6, 0),
+                    HorizontalAlignment = HorizontalAlignment.Center
+                };
+                folderButton.Click += delegate { if (!verification) RevealInFolder(tool); };
+
+                button.Width = 92;
                 var icon = new SymbolIcon(SymbolRegular.Play24) { FontSize = 16 };
                 var label = new TextBlock { Text = "打开", Margin = new Thickness(6, 0, 0, 0) };
                 var content = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
@@ -293,6 +306,11 @@ namespace Toolbox
                 content.Children.Add(label);
                 button.Content = content;
                 button.Click += delegate { if (!verification) LaunchLocal(tool); };
+
+                var panel = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+                panel.Children.Add(folderButton);
+                panel.Children.Add(button);
+                return panel;
             }
             else if (tool.HasRemoteRelease && !string.IsNullOrWhiteSpace(tool.DownloadUrl))
             {
@@ -378,6 +396,21 @@ namespace Toolbox
             catch (Exception ex)
             {
                 System.Windows.MessageBox.Show("无法打开 " + tool.Name + "：\n" + ex.Message, "实用工具箱", System.Windows.MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        // 在资源管理器中打开该工具所在文件夹，并选中对应的 exe 文件。
+        private static void RevealInFolder(ToolInfo tool)
+        {
+            try
+            {
+                string exe = tool.EffectiveExe;
+                if (string.IsNullOrWhiteSpace(exe) || !File.Exists(exe)) return;
+                Process.Start("explorer.exe", "/select,\"" + exe + "\"");
+            }
+            catch (Exception ex)
+            {
+                System.Windows.MessageBox.Show("无法定位 " + tool.Name + "：\n" + ex.Message, "实用工具箱", System.Windows.MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 
